@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zveme vás k horské zvoničce na Rekovicích. Najdete tu program, cestu k obřadu i informace k pobytu.">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Zveme vás na svatbu. Najdete tu program, cestu k obřadu i informace k pobytu.">
   <meta name="theme-color" content="#FBF8F1">
   <meta name="robots" content="noindex,nofollow">
   <title>Hana &amp; Marek · Svatba v Beskydech</title>
@@ -11,13 +12,14 @@
   <link rel="alternate" hreflang="cs" href="./index.html">
   <link rel="alternate" hreflang="en" href="./en/index.html">
   <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/trail-rules.js"></script>
   <script defer src="./assets/runner.js"></script>
   <script defer src="./assets/section.js"></script>
 </head>
 <body>
   <a class="skip" href="#program">Přejít na program</a>
   <header class="masthead wrap">
-    <a class="monogram" href="#pozvanka" aria-label="Hana a Marek – zpět na pozvánku">H <i>&amp;</i> M</a>
+    <a class="monogram" href="#pozvanka" aria-label="Hana a Marek - zpět na pozvánku">H <i>&amp;</i> M</a>
     <nav class="languages" aria-label="Jazyk"><span lang="cs" aria-current="true">Česky</span><a lang="en" hreflang="en" data-language href="./en/index.html">English</a></nav>
   </header>
   <main>
@@ -29,9 +31,18 @@
         <p class="invite-line">Zveme vás na naši svatbu.</p>
         <p class="when"><time datetime="2027-02-13">Sobota 13. února 2027</time> <b>·</b> <time datetime="13:00">13:00</time></p>
         <p class="venue">Zvonička Strážkyně Beskyd</p>
+        <p id="countdown" data-enabled="false" data-start="2027-02-13T12:00:00+00:00" data-label="Do obřadu:" data-finished="Děkujeme, že jste součástí našeho příběhu." hidden></p>
         <div class="actions">
           <a class="button" href="#rsvp">Potvrdit účast</a>
           <a class="text-link out" href="https://www.google.com/maps/search/?api=1&amp;query=Zvoni%C4%8Dka+Str%C3%A1%C5%BEkyn%C4%9B+Beskyd%2C+Trojanovice">Kudy k obřadu</a>
+          <button type="button" class="calendar-toggle link-button" popovertarget="calendar-options">Přidat do kalendáře</button>
+          <div id="calendar-options" popover role="group" aria-labelledby="calendar-title">
+            <h2 id="calendar-title">Přidat do kalendáře</h2>
+            <a class="text-link out" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Svatba+Hany+a+Marka&amp;dates=20270213T120000Z%2F20270213T230000Z&amp;ctz=Europe%2FPrague&amp;location=Zvoni%C4%8Dka+Str%C3%A1%C5%BEkyn%C4%9B+Beskyd%2C+Hore%C4%8Dky%2C+Trojanovice&amp;details=Mapa+ob%C5%99adu%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DZvoni%25C4%258Dka%2BStr%25C3%25A1%25C5%25BEkyn%25C4%259B%2BBeskyd%252C%2BTrojanovice%0ASvatebn%C3%AD+web%3A+https%3A%2F%2Fmikesovi2027.github.io%2Fsvatba%2F" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+            <a class="text-link" href="./assets/calendar-cs.ics" type="text/calendar">Apple Calendar</a>
+            <p>Pokud se Kalendář Apple neotevře přímo, otevřete v něm stažený soubor .ics.</p>
+            <button type="button" class="calendar-close link-button" popovertarget="calendar-options" popovertargetaction="hide">Zavřít</button>
+          </div>
         </div>
       </div>
       <img class="ridge" src="./assets/ridge.svg" width="1072" height="220" alt="">
@@ -41,30 +52,31 @@
       <span class="eyebrow">Pro naše hosty</span>
       <nav aria-label="Na této stránce">
         <a href="#program">Program</a><a href="#cesta">Kudy k nám</a><a href="#nocleh">Kde přespat</a><a href="#detaily">Dobré vědět</a><a href="#rsvp">Dejte nám vědět</a><a href="#kontakty">Kontakty</a>
+        <a id="runner-nav" href="#hra" hidden>Horská skákačka</a>
       </nav>
     </div>
     <section class="chapter wrap" id="program" aria-labelledby="programme-title">
-      <div class="chapter-head"><p class="eyebrow"><span>01</span> Program</p><h2 id="programme-title">Jak půjde den</h2><p>Začneme venku u zvoničky. Potom se přesuneme ke stolu do restaurace Rekovice.</p></div>
+      <div class="chapter-head"><p class="eyebrow"><span>01</span> Program</p><h2 id="programme-title">Jak půjde den</h2><p>Začneme obřadem. Potom se přesuneme ke stolu do restaurace Rekovice.</p></div>
       <ol class="timeline">
-        <li><span class="time">Před obřadem</span><div><h3>Příchod ke zvoničce</h3><p>Přijďte prosím s předstihem. Doporučený čas příchodu ještě upřesníme.</p></div></li>
-        <li><time class="time" datetime="13:00">13:00</time><div><h3>Řekneme si ano</h3><p>Obřad u zvoničky Strážkyně Beskyd.</p></div></li>
+        <li><span class="time">Před obřadem</span><div><h3>Příchod na obřad</h3><p>Přijďte prosím s předstihem. Doporučený čas příchodu ještě upřesníme.</p></div></li>
+        <li><time class="time" datetime="13:00">13:00</time><div><h3>Řekneme si ano</h3><p>Svatební obřad.</p></div></li>
         <li><span class="time">Po obřadu</span><div><h3>Gratulace, společná fotka a hostina</h3><p>Zůstaňte prosím po obřadu na fotku. Pak se společně přesuneme do restaurace.</p></div></li>
-        <li><span class="time">Později</span><div><h3>Dort a večer spolu</h3><p>Další časy berte volně – na dort i oslavu bude prostor.</p></div></li>
+        <li><span class="time">Později</span><div><h3>Dort a večer spolu</h3><p>Další časy berte volně - na dort i oslavu bude prostor.</p></div></li>
       </ol>
     </section>
     <section class="chapter wrap" id="cesta" aria-labelledby="travel-title">
-      <div class="chapter-head"><p class="eyebrow"><span>02</span> Kudy k nám</p><h2 id="travel-title">U zvoničky, pak u stolu</h2></div>
+      <div class="chapter-head"><p class="eyebrow"><span>02</span> Kudy k nám</p><h2 id="travel-title">Na obřad, pak ke stolu</h2></div>
       <div>
         <div class="venues">
-          <div><p class="eyebrow">Obřad · venku</p><h3>Zvonička Strážkyně Beskyd</h3><p>Na Horečkách v Trojanovicích, vedle Rekovic. Pro poslední úsek pěšky si otevřete přímo bod zvoničky.</p><a class="text-link out" href="https://www.google.com/maps/search/?api=1&amp;query=Zvoni%C4%8Dka+Str%C3%A1%C5%BEkyn%C4%9B+Beskyd%2C+Trojanovice">Zvonička na mapě</a></div>
-          <div><p class="eyebrow">Hostina · uvnitř</p><h3>Restaurace Rekovice</h3><p>Trojanovice 2, 744 01 Trojanovice</p><a class="text-link out" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurace+Rekovice%2C+Trojanovice+2%2C+744+01+Trojanovice">Restaurace na mapě</a></div>
+          <div><p class="eyebrow">Obřad</p><h3>Zvonička Strážkyně Beskyd</h3><p>Horečky, Trojanovice</p><p>Pro poslední úsek pěšky si otevřete přímo místo obřadu na mapě.</p><a class="text-link out" href="https://www.google.com/maps/search/?api=1&amp;query=Zvoni%C4%8Dka+Str%C3%A1%C5%BEkyn%C4%9B+Beskyd%2C+Trojanovice">Zvonička na mapě</a></div>
+          <div><p class="eyebrow">Hostina</p><h3>Restaurace Rekovice</h3><p>Trojanovice 2, 744 01 Trojanovice</p><a class="text-link out" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurace+Rekovice%2C+Trojanovice+2%2C+744+01+Trojanovice">Restaurace na mapě</a></div>
         </div>
         <details class="venue-map" hidden>
           <summary>Mapa obřadu a hostiny</summary>
           <template><iframe title="Mapa obřadu a hostiny" src="https://mapy.com/s/futoremaro" referrerpolicy="no-referrer"></iframe></template>
           <ol class="map-key"><li>Zvonička Strážkyně Beskyd</li><li>Restaurace Rekovice</li></ol>
         </details>
-        <details><summary>Autem a parkování</summary><p>Pro příjezd autem použijte adresu restaurace. Konkrétní místo pro parkování svatebních hostů ještě ověřujeme; s autem neplánujte dojet až ke zvoničce.</p></details>
+        <details><summary>Autem a parkování</summary><p>Pro příjezd autem použijte adresu restaurace. Konkrétní místo pro parkování svatebních hostů ještě ověřujeme; poslední úsek k obřadu plánujte pěšky.</p></details>
       </div>
     </section>
     <section class="chapter wrap" id="nocleh" aria-labelledby="stay-title">
@@ -78,16 +90,17 @@
     <section class="chapter wrap" id="detaily" aria-labelledby="details-title">
       <div class="chapter-head"><p class="eyebrow"><span>04</span> Dobré vědět</p><h2 id="details-title">Na co se možná ptáte</h2></div>
       <div class="questions">
-        <details><summary>Co si vzít na sebe?</summary><p>Obřad plánujeme venku v únoru: k slavnostnímu oblečení se bude hodit teplý kabát a boty, které zvládnou zimní cestu. Na hostinu se můžete přezout. Konkrétní dress code zatím stanovený není.</p></details>
+        <details><summary>Co si vzít na sebe?</summary><p>Obřad plánujeme venku: v chladném počasí se ke slavnostnímu oblečení bude hodit teplý kabát a vhodné boty. Na hostinu se můžete přezout. Konkrétní dress code zatím stanovený není.</p></details>
         <details><summary>Jak nahlásit alergii nebo dietu?</summary><p>Stravovací omezení nám prosím napište soukromě při potvrzení účasti. Pokud jde o závažnou alergii, ozvěte se nám také přímo, ať můžeme možnosti ověřit s kuchyní. Menu a nabídku nápojů ještě ladíme.</p><a class="text-link" href="#rsvp">Potvrdit účast</a></details>
         <details><summary>Děti a doprovod</summary><p>Řiďte se prosím svou pozvánkou. Pokud není jasné, s kým počítáme, nebo řešíte zázemí pro děti, napište nám přímo ještě před potvrzením účasti.</p></details>
-        <details><summary>A co svatební dary?</summary><p>Teď nám nejvíc pomůže vědět, zda přijedete. Pokud budeme mít konkrétní přání k darům, napíšeme ho sem.</p></details>
+        <details><summary>A co svatební dary?</summary><p>Největším darem pro nás bude, když tento den oslavíte s námi. Pokud byste nás přesto chtěli obdarovat, potěší nás příspěvek do našeho společného života.</p></details>
       </div>
     </section>
     <section class="chapter wrap reply" id="rsvp" aria-labelledby="reply-title">
       <div class="chapter-head"><p class="eyebrow"><span>05</span> Dejte nám vědět</p><h2 id="reply-title">Budete u toho?</h2><p>Dejte nám prosím vědět i v případě, že se neuvidíme. U doprovodu se řiďte svou pozvánkou; zájem o nocleh sám o sobě neznamená rezervaci pokoje.</p></div>
       <div>
         <div class="reply-box"><a class="button out" href="https://forms.gle/pZamACiEfeambZF98" target="_blank" rel="noopener noreferrer">Otevřít formulář účasti</a><p>K odeslání je nutné přihlášení ke Google účtu. E-mail z účtu se do formuláře neukládá. Odpovědi uvidí jen Hana a Marek.</p><p>Termín pro odpověď ještě upřesníme.</p></div>
+        <div class="contacts"><div><h3>Hudební přání</h3><p>Jaká písnička by vás dostala na parket?</p><a class="text-link out" href="https://forms.gle/CRoenB6qw9AzGWXV8" target="_blank" rel="noopener noreferrer">Navrhnout písničku</a></div></div>
         <div class="contacts"><div><h3>Dotazy před svatbou</h3><p>Než bude formulář otevřený nebo pokud potřebujete něco změnit, ozvěte se přímo Haně nebo Markovi tak, jak jste s námi v kontaktu.</p></div></div>
       </div>
     </section>
@@ -95,26 +108,35 @@
       <div class="chapter-head">
         <p class="eyebrow" id="hra"><span>06</span> Kontakty</p>
         <h2 id="contact-title">Na koho se obrátit</h2>
-        <p id="contact-fallback">V den svatby tu pro vás budou naši svědci a svatební tým. Zatím uvádíme jen ukázková čísla. <a href="#rsvp">Kontakt na pár</a></p>
-        <p id="contact-intro" data-unlocked="Všechny kontakty jsou odemčené." hidden>Vyber kohokoli z našeho týmu a přeskoč tři překážky. Odemknou se všechna čísla.</p>
+        <p id="contact-fallback">V den svatby tu pro vás budou naši svědci a svatební tým. <a href="#rsvp">Kontakt na pár</a></p>
+        <p id="contact-intro" data-unlocked="Všechny kontakty jsou odemčené." hidden>Klepnutím na fotku nebo jméno otevřeš detail. Klepni na zamčené číslo a přeskoč tři překážky – odemknou se všechny telefony.</p>
+        <button id="runner-start" type="button" class="link-button" aria-haspopup="dialog" aria-controls="runner-panel" hidden>Zahrát si skákačku</button>
       </div>
       <div>
         <div class="contact-group" role="group" aria-labelledby="witness-label">
           <h3 class="eyebrow" id="witness-label">Svědci</h3>
-          <div class="contact-row"><img class="contact-photo" alt="" width="44" height="44" loading="lazy" src="./assets/contacts/portrait.svg"><h4 class="contact-name" tabindex="-1">Martin</h4><span class="contact-number" aria-hidden="true">+420 7XX XXX 001</span><span class="lock-mark" aria-hidden="true"></span><button type="button" class="contact-trigger" aria-label="Odemknout kontakt: Martin" aria-haspopup="dialog" aria-controls="runner-panel" hidden></button></div>
-<div class="contact-row"><img class="contact-photo" alt="" width="44" height="44" loading="lazy" src="./assets/contacts/portrait.svg"><h4 class="contact-name" tabindex="-1">Ondra</h4><span class="contact-number" aria-hidden="true">+420 7XX XXX 002</span><span class="lock-mark" aria-hidden="true"></span><button type="button" class="contact-trigger" aria-label="Odemknout kontakt: Ondra" aria-haspopup="dialog" aria-controls="runner-panel" hidden></button></div>
+          <div class="contact-row"><h4 class="contact-name"><button type="button" class="contact-profile" aria-label="Zobrazit detail: Martin" aria-haspopup="dialog" aria-controls="contact-detail" disabled><img class="contact-photo" alt="" width="44" height="44" loading="lazy" src="./assets/contacts/portrait.svg"><span>Martin</span></button></h4><div class="contact-phone"><a class="contact-number" aria-hidden="true">+420733622764</a><span class="lock-mark" aria-hidden="true"></span><button type="button" class="contact-trigger" aria-label="Odemknout telefon: Martin" aria-haspopup="dialog" aria-controls="runner-panel" hidden></button></div></div>
+<div class="contact-row"><h4 class="contact-name"><button type="button" class="contact-profile" aria-label="Zobrazit detail: Ondra" aria-haspopup="dialog" aria-controls="contact-detail" disabled><img class="contact-photo" alt="" width="44" height="44" loading="lazy" src="./assets/contacts/portrait.svg"><span>Ondra</span></button></h4><div class="contact-phone"><a class="contact-number" aria-hidden="true">+420723098899</a><span class="lock-mark" aria-hidden="true"></span><button type="button" class="contact-trigger" aria-label="Odemknout telefon: Ondra" aria-haspopup="dialog" aria-controls="runner-panel" hidden></button></div></div>
         </div>
         <div class="contact-group" role="group" aria-labelledby="helper-label">
           <h3 class="eyebrow" id="helper-label">Svatební tým</h3>
-          <div class="contact-row"><img class="contact-photo" alt="" width="44" height="44" loading="lazy" src="./assets/contacts/portrait.svg"><h4 class="contact-name" tabindex="-1">Martina</h4><span class="contact-number" aria-hidden="true">+420 7XX XXX 003</span><span class="lock-mark" aria-hidden="true"></span><button type="button" class="contact-trigger" aria-label="Odemknout kontakt: Martina" aria-haspopup="dialog" aria-controls="runner-panel" hidden></button></div>
-<div class="contact-row"><img class="contact-photo" alt="" width="44" height="44" loading="lazy" src="./assets/contacts/portrait.svg"><h4 class="contact-name" tabindex="-1">Sabina</h4><span class="contact-number" aria-hidden="true">+420 7XX XXX 004</span><span class="lock-mark" aria-hidden="true"></span><button type="button" class="contact-trigger" aria-label="Odemknout kontakt: Sabina" aria-haspopup="dialog" aria-controls="runner-panel" hidden></button></div>
-<div class="contact-row"><img class="contact-photo" alt="" width="44" height="44" loading="lazy" src="./assets/contacts/portrait.svg"><h4 class="contact-name" tabindex="-1">Kristýna</h4><span class="contact-number" aria-hidden="true">+420 7XX XXX 005</span><span class="lock-mark" aria-hidden="true"></span><button type="button" class="contact-trigger" aria-label="Odemknout kontakt: Kristýna" aria-haspopup="dialog" aria-controls="runner-panel" hidden></button></div>
+          <div class="contact-row"><h4 class="contact-name"><button type="button" class="contact-profile" aria-label="Zobrazit detail: Martina" aria-haspopup="dialog" aria-controls="contact-detail" disabled><img class="contact-photo" alt="" width="44" height="44" loading="lazy" src="./assets/contacts/martina.jpg"><span>Martina</span></button></h4><div class="contact-phone"><a class="contact-number" aria-hidden="true">+33601461852</a><span class="lock-mark" aria-hidden="true"></span><button type="button" class="contact-trigger" aria-label="Odemknout telefon: Martina" aria-haspopup="dialog" aria-controls="runner-panel" hidden></button></div></div>
+<div class="contact-row"><h4 class="contact-name"><button type="button" class="contact-profile" aria-label="Zobrazit detail: Sabina" aria-haspopup="dialog" aria-controls="contact-detail" disabled><img class="contact-photo" alt="" width="44" height="44" loading="lazy" src="./assets/contacts/sabina.jpg"><span>Sabina</span></button></h4><div class="contact-phone"><a class="contact-number" aria-hidden="true">+420733623400</a><span class="lock-mark" aria-hidden="true"></span><button type="button" class="contact-trigger" aria-label="Odemknout telefon: Sabina" aria-haspopup="dialog" aria-controls="runner-panel" hidden></button></div></div>
         </div>
         <p id="contact-storage" class="contact-storage" hidden>Prohlížeč nepovolil uložení. Odemčení vydrží jen na této stránce, ne po obnovení nebo změně jazyka.</p>
       </div>
-      <dialog id="runner-panel" aria-labelledby="runner-title" aria-describedby="runner-hint">
+      <dialog id="contact-detail" aria-labelledby="detail-name">
+        <div class="detail-card">
+          <img class="contact-photo" src="./assets/contacts/portrait.svg" alt="" width="160" height="160">
+          <h2 id="detail-name"></h2>
+          <div class="detail-phone"></div>
+          <form method="dialog"><button class="link-button" autofocus>Zavřít</button></form>
+        </div>
+      </dialog>
+      <dialog id="runner-panel" data-api="https://trail-hop-leaderboard.mikesovi2027.workers.dev" aria-labelledby="runner-title" aria-describedby="runner-hint">
         <header class="runner-heading">
-          <h2 id="runner-title">Beskydská skákačka</h2>
+          <h2 id="runner-title">Horská skákačka</h2>
+          <p class="runner-scores"><span>Tento běh: <b id="runner-score">0</b></span><span>Osobní rekord: <b id="runner-best">0</b></span></p>
           <p class="runner-progress" role="status" aria-atomic="true">
             <span class="lock-mark" aria-hidden="true"></span>
             <span>Překážky <b id="runner-count">0/3</b></span>
@@ -125,6 +147,14 @@
           <span id="runner-area" hidden>Hrací plocha</span>
           <svg viewBox="0 0 480 124" aria-hidden="true" focusable="false">
             <image href="./assets/ridge.svg" x="0" y="6" width="480" height="80" opacity=".28" />
+            <g id="runner-scenery" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" opacity=".33">
+              <g transform="translate(280 21)" hidden>
+                <path d="M0 0l6-5 7 5M2-1v6h9v-6M6 5V2h2v3" />
+              </g>
+              <g transform="translate(335 14)" hidden>
+                <path d="M0 0q3-1 5 2 2-3 5-3m7-4q2 0 3 2 1-2 4-2" />
+              </g>
+            </g>
             <path d="M0 108.5H480" stroke="currentColor" fill="none" />
             <g id="runner-hiker" fill="currentColor">
               <circle cx="13" cy="-27" r="4" />
@@ -134,6 +164,7 @@
             <g id="runner-obstacle" fill="currentColor">
               <path data-obstacle="rock" d="m0 0 3-9 7-5 6 3 4 11z" />
               <path data-obstacle="stones" d="m0 0 3-8 6-4 5 3 3 9z m14 0 3-10 7-6 7 3 5 13z" hidden />
+              <path data-obstacle="cluster" d="m0 0 3-8 6-4 5 3 3 9z m14 0 3-10 7-6 7 3 5 13z m20 0 2-7 6-5 7 3 3 9z" hidden />
               <path data-obstacle="tree" d="M8 0v-5H1l5-8H3l8-15 8 15h-3l5 8h-7v5z" hidden />
             </g>
           </svg>
@@ -141,12 +172,25 @@
         <div class="runner-foot">
           <div>
             <p id="runner-hint">Klepni do hrací plochy nebo stiskni mezerník.</p>
-            <p id="runner-status" role="status" data-crash="Tahle překážka tě zastavila. Přeskoky se počítají i v dalším pokusu." data-paused="Hra je pozastavená."></p>
+            <p id="runner-status" role="status" data-starting="Připravujeme soutěžní běh…" data-practice="Tréninkový běh – bez zápisu do žebříčku." data-crash="Tahle překážka tě zastavila. Přeskoky se počítají i v dalším pokusu." data-paused="Hra je pozastavená."></p>
+            <p id="runner-best-storage" class="contact-storage" hidden>Rekord se v tomto prohlížeči neuložil. Zůstane jen do zavření nebo obnovení stránky.</p>
           </div>
           <div class="runner-controls">
             <button type="button" class="button" id="runner-action" data-jump="Skočit" data-retry="Zkusit znovu" data-resume="Pokračovat">Skočit</button>
-            <button type="button" class="runner-link" id="runner-exit" data-return="Zpět ke kontaktům">Ukončit hru</button>
+            <button type="button" class="link-button" id="runner-exit" data-return="Zpět ke kontaktům">Ukončit hru</button>
           </div>
+        </div>
+        <div id="runner-results" role="region" aria-labelledby="runner-board-title" hidden>
+          <h3 id="runner-board-title">Žebříček · 10 nejlepších běhů</h3>
+          <form id="runner-entry" hidden>
+            <label for="runner-name">Přezdívka</label>
+            <input id="runner-name" name="nickname" autocomplete="nickname" required aria-describedby="runner-sharing">
+            <button type="submit" class="button">Uložit skóre</button>
+            <small id="runner-sharing">Uložením zveřejníš přezdívku a skóre. K ověření běhu se odešlou okamžiky skoků.</small>
+          </form>
+          <p id="runner-save-status" role="status" data-saving="Ověřujeme běh…" data-ranked="Uloženo. Tvoje místo:" data-outside="Běh je ověřený. Tentokrát to na první desítku nestačilo." data-error="Uložení se nepodařilo. Zkus to znovu." data-invalid="Zadej přezdívku o délce 1 až 24 znaků bez řídicích znaků." data-unranked="Tento běh nelze zapsat do společného žebříčku. Přeskoky pro odemčení kontaktů se počítají." data-rejected="Tento běh už nelze ověřit. Zkus nový běh."></p>
+          <p id="runner-board-status" role="status" data-loading="Načítáme výsledky…" data-empty="Zatím tu není žádný uložený běh." data-error="Společný žebříček teď není dostupný."></p>
+          <ol id="runner-entries"></ol>
         </div>
       </dialog>
     </section>

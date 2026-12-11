@@ -33,3 +33,31 @@ if (venueMap) {
   });
   venueMap.hidden = false;
 }
+
+const countdown = document.querySelector("#countdown");
+if (countdown && countdown.dataset.enabled === "true") {
+  const start = Date.parse(countdown.dataset.start);
+  const units = ["day", "hour", "minute"].map(unit =>
+    new Intl.NumberFormat(document.documentElement.lang, {style: "unit", unit, unitDisplay: "long"}));
+  let timer;
+  const refresh = () => {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    const remaining = start - Date.now();
+    if (remaining > 0) {
+      const minutes = Math.ceil(remaining / 60000);
+      const days = Math.floor(minutes / 1440);
+      const hours = Math.floor(minutes / 60) % 24;
+      const parts = [days, hours, days ? 0 : minutes % 60].flatMap((value, i) =>
+        value ? [units[i].format(value)] : []);
+      countdown.textContent = `${countdown.dataset.label} ${parts.join(" · ")}`;
+      timer = setTimeout(refresh, remaining % 60000 || 60000);
+    } else {
+      countdown.textContent = countdown.dataset.finished;
+    }
+    countdown.hidden = false;
+  };
+  document.addEventListener("visibilitychange", refresh);
+  window.addEventListener("pageshow", refresh);
+  refresh();
+}

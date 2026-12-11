@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hana and Marek//Wedding//EN
+BEGIN:VEVENT
+UID:hana-marek-wedding@hanaamarek.cz
+DTSTAMP:20261211T150325Z
+DTSTART:20270213T120000Z
+DTEND:20270213T230000Z
+SUMMARY:Hana and Marek's wedding
+LOCATION:Strážkyně Beskyd bell tower\, Horečky\, Trojanovice
+DESCRIPTION:Ceremony map: https://www.google.com/maps/search/?api=1&query=Z
+ voni%C4%8Dka+Str%C3%A1%C5%BEkyn%C4%9B+Beskyd%2C+Trojanovice\nWedding websi
+ te: https://mikesovi2027.github.io/svatba/
+END:VEVENT
+END:VCALENDAR
